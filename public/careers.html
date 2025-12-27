@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers - Dhiora Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Space Age';
+      src: url('/src/assets/space age.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #ffffff;
+      color: #111827;
+      line-height: 1.6;
+    }
+
+    [data-theme='dark'] {
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+
+    .careers-page-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 1.5rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .careers-page-header .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .careers-page-header .brand {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: 'Space Age', sans-serif;
+      color: #2563eb;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .careers-page-header .close-btn {
+      padding: 0.625rem 1.25rem;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .careers-page-header .close-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .section {
+      padding: 2rem 0 5rem;
+    }
+
+    .section-alt {
+      background: #f9fafb;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    h2 {
+      font-size: 2.75rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      color: #111827;
+      text-align: center;
+    }
+
+    .section-intro {
+      color: #6b7280;
+      font-size: 1.125rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .card-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      margin-bottom: 4rem;
+    }
+
+    .career-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .career-card:not(.expanded) {
+      max-height: 200px;
+    }
+
+    .career-card.expanded {
+      max-height: 1000px;
+      padding: 2rem;
+      z-index: 10;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .career-card:hover:not(.expanded) {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .career-card.expanded:hover {
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .career-card-header {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .career-badge {
+      padding: 0.375rem 0.875rem;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #2563eb;
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .career-location {
+      padding: 0.375rem 0.875rem;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #6b7280;
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    .career-title-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .career-card h3 {
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: #111827;
+      margin: 0;
+    }
+
+    .career-status {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      padding: 0;
+      border-radius: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: all 0.3s ease;
+      position: relative;
+      background: transparent;
+    }
+
+    .career-status-live {
+      color: #dc2626;
+      background: transparent;
+      animation: breathe 2s ease-in-out infinite;
+      cursor: help;
+      position: relative;
+    }
+
+    .career-status-live:hover {
+      transform: scale(1.15);
+    }
+
+    .career-status-live::after {
+      content: 'Live';
+      position: absolute;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: #dc2626;
+      color: #ffffff;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 10000;
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.4);
+    }
+
+    .career-status-live::before {
+      content: '';
+      position: absolute;
+      bottom: calc(100% + 4px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 8px solid #dc2626;
+      opacity: 0;
+      transition: opacity 0.3s ease 0.1s;
+      z-index: 10001;
+    }
+
+    .career-status-live:hover::after {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .career-status-live:hover::before {
+      opacity: 1;
+    }
+
+    @keyframes breathe {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.7;
+        transform: scale(1.05);
+      }
+    }
+
+    .career-card p {
+      color: #6b7280;
+      line-height: 1.7;
+      margin-bottom: 0;
+      flex-grow: 1;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.4s ease, max-height 0.4s ease, margin 0.4s ease;
+    }
+
+    .career-card.expanded p {
+      opacity: 1;
+      max-height: 500px;
+      margin-bottom: 1.25rem;
+    }
+
+    .career-requirements {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex-grow: 1;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.4s ease, max-height 0.4s ease, margin 0.4s ease;
+    }
+
+    .career-card.expanded .career-requirements {
+      opacity: 1;
+      max-height: 500px;
+      margin-bottom: 1.5rem;
+    }
+
+    .career-requirements li {
+      color: #6b7280;
+      font-size: 0.9375rem;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .career-requirements li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #2563eb;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 0.875rem 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      width: 100%;
+      margin-top: auto;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      padding: 0;
+      transition: opacity 0.3s ease, max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .career-card.expanded .btn-primary {
+      opacity: 1;
+      max-height: 100px;
+      padding: 0.875rem 2rem;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .careers-cta {
+      margin-top: 4rem;
+      text-align: center;
+      padding: 3rem 2rem;
+      background: #eff6ff;
+      border-radius: 16px;
+      border: 1px solid #dbeafe;
+    }
+
+    .careers-cta h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .careers-cta p {
+      color: #6b7280;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #2563eb;
+      border: 2px solid #2563eb;
+    }
+
+    .btn-ghost:hover {
+      background: #eff6ff;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .careers-page-header .brand {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="careers-page-header">
+    <div class="container">
+      <a href="/" class="brand">Dhiora</a>
+      <a href="/" class="close-btn">Back to Home</a>
+    </div>
+  </header>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <h2>Join Our Team</h2>
+        <p class="section-intro">
+          Build the future with us. We're looking for talented individuals who are passionate about technology and innovation.
+        </p>
+      </div>
+      <div class="card-grid">
+        <article class="career-card">
+          <div class="career-card-header">
+            <span class="career-badge">Internship</span>
+            <span class="career-location">Remote / Hybrid</span>
+          </div>
+          <div class="career-title-header">
+            <h3>Frontend Developer Intern</h3>
+            <span class="career-status career-status-live">Live</span>
+          </div>
+          <p>Join our frontend team to build beautiful, responsive user interfaces using React, TypeScript, and modern web technologies. Perfect opportunity to learn and grow.</p>
+          <ul class="career-requirements">
+            <li>Basic knowledge of HTML, CSS, and JavaScript</li>
+            <li>Interest in React and modern frameworks</li>
+            <li>Eagerness to learn and collaborate</li>
+          </ul>
+          <button class="btn btn-primary" onclick="applyForJob('Frontend Developer Intern', event)">Apply Now</button>
+        </article>
+        <article class="career-card">
+          <div class="career-card-header">
+            <span class="career-badge">Internship</span>
+            <span class="career-location">Remote / Hybrid</span>
+          </div>
+          <div class="career-title-header">
+            <h3>Backend Developer Intern</h3>
+            <span class="career-status career-status-live">Live</span>
+          </div>
+          <p>Learn to design and implement scalable APIs and microservices using Python, FastAPI, and cloud technologies. Great opportunity for aspiring backend developers.</p>
+          <ul class="career-requirements">
+            <li>Basic programming knowledge (Python preferred)</li>
+            <li>Understanding of databases and APIs</li>
+            <li>Strong problem-solving skills</li>
+          </ul>
+          <button class="btn btn-primary" onclick="applyForJob('Backend Developer Intern', event)">Apply Now</button>
+        </article>
+        <article class="career-card">
+          <div class="career-card-header">
+            <span class="career-badge">Internship</span>
+            <span class="career-location">Remote / Hybrid</span>
+          </div>
+          <div class="career-title-header">
+            <h3>UI Designer Intern</h3>
+            <span class="career-status career-status-live">Live</span>
+          </div>
+          <p>Create stunning user interfaces and design experiences that delight users. Work with our design team to bring creative visions to life.</p>
+          <ul class="career-requirements">
+            <li>Basic knowledge of design principles</li>
+            <li>Familiarity with design tools (Figma, Adobe XD)</li>
+            <li>Creative mindset and attention to detail</li>
+          </ul>
+          <button class="btn btn-primary" onclick="applyForJob('UI Designer Intern', event)">Apply Now</button>
+        </article>
+        <article class="career-card">
+          <div class="career-card-header">
+            <span class="career-badge">Internship</span>
+            <span class="career-location">Remote / Hybrid</span>
+          </div>
+          <div class="career-title-header">
+            <h3>HR Intern</h3>
+            <span class="career-status career-status-live">Live</span>
+          </div>
+          <p>Support our HR team in recruitment, employee engagement, and organizational development. Learn the fundamentals of human resources management.</p>
+          <ul class="career-requirements">
+            <li>Good communication skills</li>
+            <li>Interest in human resources</li>
+            <li>Organizational and multitasking abilities</li>
+          </ul>
+          <button class="btn btn-primary" onclick="applyForJob('HR Intern', event)">Apply Now</button>
+        </article>
+        <article class="career-card">
+          <div class="career-card-header">
+            <span class="career-badge">Internship</span>
+            <span class="career-location">Remote / Hybrid</span>
+          </div>
+          <div class="career-title-header">
+            <h3>Sales and Marketing Intern</h3>
+            <span class="career-status career-status-live">Live</span>
+          </div>
+          <p>Help drive business growth through digital marketing, lead generation, and sales support. Learn marketing strategies and sales techniques.</p>
+          <ul class="career-requirements">
+            <li>Interest in marketing and sales</li>
+            <li>Good communication and presentation skills</li>
+            <li>Creative thinking and analytical mindset</li>
+          </ul>
+          <button class="btn btn-primary" onclick="applyForJob('Sales and Marketing Intern', event)">Apply Now</button>
+        </article>
+        <article class="career-card">
+          <div class="career-card-header">
+            <span class="career-badge">Internship</span>
+            <span class="career-location">Remote / Hybrid</span>
+          </div>
+          <div class="career-title-header">
+            <h3>BPO Intern</h3>
+            <span class="career-status career-status-live">Live</span>
+          </div>
+          <p>Support our business process operations team in customer service, data management, and process optimization. Learn the fundamentals of BPO operations.</p>
+          <ul class="career-requirements">
+            <li>Good communication and interpersonal skills</li>
+            <li>Basic computer knowledge</li>
+            <li>Ability to work in a fast-paced environment</li>
+          </ul>
+          <button class="btn btn-primary" onclick="applyForJob('BPO Intern', event)">Apply Now</button>
+        </article>
+      </div>
+      <div class="careers-cta">
+        <h3>Don't see a role that fits?</h3>
+        <p>
+          We're always looking for talented individuals. Send us your resume and we'll keep you in mind for future opportunities.
+        </p>
+        <button class="btn btn-ghost" onclick="applyForJob('General Application')">Send Your Resume</button>
+      </div>
+    </div>
+  </section>
+  <script>
+    function applyForJob(jobTitle, event) {
+      if (event) {
+        event.stopPropagation();
+      }
+      // Open application form in a new tab with the job role
+      const formUrl = `/apply.html?role=${encodeURIComponent(jobTitle)}`;
+      window.open(formUrl, '_blank');
+    }
+
+    // Handle card expansion on click
+    document.addEventListener('DOMContentLoaded', function() {
+      const cards = document.querySelectorAll('.career-card');
+      
+      cards.forEach(card => {
+        card.addEventListener('click', function(e) {
+          // Don't expand if clicking the button
+          if (e.target.classList.contains('btn') || e.target.closest('.btn')) {
+            return;
+          }
+          
+          // Close other expanded cards
+          cards.forEach(otherCard => {
+            if (otherCard !== card && otherCard.classList.contains('expanded')) {
+              otherCard.classList.remove('expanded');
+            }
+          });
+          
+          // Toggle this card
+          card.classList.toggle('expanded');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+

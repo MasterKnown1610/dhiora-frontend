@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply for Position - Dhiora Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Space Age';
+      src: url('/src/assets/space age.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f9fafb;
+      color: #111827;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 2rem 0;
+    }
+
+    [data-theme='dark'] {
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+
+    .form-container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .form-header .brand {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: 'Space Age', sans-serif;
+      color: #2563eb;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .form-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-header p {
+      color: #6b7280;
+      font-size: 1rem;
+    }
+
+    .application-form {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e5e7eb;
+    }
+
+    [data-theme='dark'] .application-form {
+      background: #1e293b;
+      border-color: #334155;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 0.5rem;
+      font-size: 0.9375rem;
+    }
+
+    [data-theme='dark'] .form-group label {
+      color: #f1f5f9;
+    }
+
+    .required {
+      color: #ef4444;
+      margin-left: 0.25rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      background: #ffffff;
+      color: #111827;
+    }
+
+    [data-theme='dark'] .form-group input,
+    [data-theme='dark'] .form-group textarea,
+    [data-theme='dark'] .form-group select {
+      background: #0f172a;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .form-group input.error,
+    .form-group textarea.error,
+    .form-group select.error {
+      border-color: #ef4444;
+    }
+
+    .form-group select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    [data-theme='dark'] .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23f1f5f9' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .error-message {
+      color: #ef4444;
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem 2rem;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 1rem;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .submit-btn:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .success-message {
+      display: none;
+      background: #10b981;
+      color: #ffffff;
+      padding: 2.5rem;
+      border-radius: 16px;
+      text-align: center;
+      animation: fadeIn 0.5s ease-out;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      border: 1px solid #059669;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    .application-form.hidden {
+      display: none;
+    }
+
+    .success-message h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: #ffffff;
+    }
+
+    .success-message p {
+      font-size: 1.125rem;
+      color: #ffffff;
+      opacity: 0.95;
+    }
+
+    .form-disabled {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .form-container {
+        padding: 0 1rem;
+      }
+
+      .application-form {
+        padding: 1.5rem;
+      }
+
+      .form-header h1 {
+        font-size: 1.5rem;
+      }
+
+      .form-header .brand {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <div class="form-header">
+      <a href="/" class="brand">Dhiora</a>
+      <h1>Job Application Form</h1>
+      <p id="role-display">Apply for the position</p>
+    </div>
+
+    <form id="applicationForm" class="application-form">
+      <input type="hidden" id="role" name="role" />
+      <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+      <div class="form-group" id="role-dropdown-group" style="display: none;">
+        <label for="roleSelect">Role <span class="required">*</span></label>
+        <select id="roleSelect" name="roleSelect" class="form-select">
+          <option value="">Select a role</option>
+          <option value="Frontend Developer Intern">Frontend Developer Intern</option>
+          <option value="Backend Developer Intern">Backend Developer Intern</option>
+          <option value="UI Designer Intern">UI Designer Intern</option>
+          <option value="HR Intern">HR Intern</option>
+          <option value="Sales and Marketing Intern">Sales and Marketing Intern</option>
+          <option value="BPO Intern">BPO Intern</option>
+        </select>
+        <div class="error-message" id="roleSelect-error"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="name">Name <span class="required">*</span></label>
+        <input type="text" id="name" name="name" required />
+        <div class="error-message" id="name-error"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email <span class="required">*</span></label>
+        <input type="email" id="email" name="email" required />
+        <div class="error-message" id="email-error"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="mobile">Mobile No <span class="required">*</span></label>
+        <input type="tel" id="mobile" name="mobile" required />
+        <div class="error-message" id="mobile-error"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="college">College <span class="required">*</span></label>
+        <input type="text" id="college" name="college" required />
+        <div class="error-message" id="college-error"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="degree">Degree <span class="required">*</span></label>
+        <input type="text" id="degree" name="degree" required />
+        <div class="error-message" id="degree-error"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="branch">Branch <span class="required">*</span></label>
+        <input type="text" id="branch" name="branch" required />
+        <div class="error-message" id="branch-error"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="resumeLink">Resume Drive Link <span class="required">*</span></label>
+        <input type="url" id="resumeLink" name="resumeLink" placeholder="https://drive.google.com/..." required />
+        <div class="error-message" id="resumeLink-error"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="whyJoin">Why you want to join with us</label>
+        <textarea id="whyJoin" name="whyJoin" placeholder="Tell us why you're interested in joining Dhiora Solutions..."></textarea>
+        <div class="error-message" id="whyJoin-error"></div>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+
+    <div id="successMessage" class="success-message">
+      <h2>Thank you for applying to Dhiora Solutions
+      </h2>
+      <p id="success-role-message"></p>
+    </div>
+  </div>
+
+  <script>
+    // Google Form URL - Use formResponse endpoint for submission
+    const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdDYCVAEesCU-w45y1ioplwcFWl0fao28fBRjOA31RFZY29rQ/formResponse';
+    
+    // Get role from URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    let role = urlParams.get('role') || 'General Application';
+    
+    // Set the role in the hidden field and display
+    document.getElementById('role').value = role;
+    document.getElementById('role-display').textContent = `Apply for: ${role}`;
+
+    // Show role dropdown if it's General Application
+    const roleDropdownGroup = document.getElementById('role-dropdown-group');
+    const roleSelect = document.getElementById('roleSelect');
+    
+    if (role === 'General Application') {
+      roleDropdownGroup.style.display = 'block';
+    } else {
+      roleDropdownGroup.style.display = 'none';
+    }
+
+    // Update hidden role field when dropdown changes
+    roleSelect.addEventListener('change', (e) => {
+      role = e.target.value;
+      document.getElementById('role').value = role;
+      if (role) {
+        document.getElementById('role-display').textContent = `Apply for: ${role}`;
+      }
+    });
+
+    const form = document.getElementById('applicationForm');
+    const successMessage = document.getElementById('successMessage');
+    const successRoleMessage = document.getElementById('success-role-message');
+
+    // Validation functions
+    function validateName(name) {
+      if (!name.trim()) {
+        return 'Name is required';
+      }
+      if (/\d/.test(name)) {
+        return 'Name cannot contain numbers';
+      }
+      if (name.trim().length < 2) {
+        return 'Name must be at least 2 characters';
+      }
+      return '';
+    }
+
+    function validateEmail(email) {
+      if (!email.trim()) {
+        return 'Email is required';
+      }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return 'Please enter a valid email address';
+      }
+      return '';
+    }
+
+    function validateMobile(mobile) {
+      if (!mobile.trim()) {
+        return 'Mobile number is required';
+      }
+      const mobileRegex = /^[0-9+\s()-]{10,}$/;
+      if (!mobileRegex.test(mobile)) {
+        return 'Please enter a valid mobile number';
+      }
+      return '';
+    }
+
+    function validateCollege(college) {
+      if (!college.trim()) {
+        return 'College name is required';
+      }
+      return '';
+    }
+
+    function validateDegree(degree) {
+      if (!degree.trim()) {
+        return 'Degree is required';
+      }
+      return '';
+    }
+
+    function validateBranch(branch) {
+      if (!branch.trim()) {
+        return 'Branch is required';
+      }
+      return '';
+    }
+
+    function validateResumeLink(link) {
+      if (!link.trim()) {
+        return 'Resume Drive Link is required';
+      }
+      try {
+        new URL(link);
+        if (!link.includes('drive.google.com') && !link.includes('docs.google.com')) {
+          return 'Please enter a valid Google Drive link';
+        }
+      } catch (e) {
+        return 'Please enter a valid URL';
+      }
+      return '';
+    }
+
+    function validateRole(selectedRole) {
+      if (!selectedRole || selectedRole.trim() === '') {
+        return 'Please select a role';
+      }
+      return '';
+    }
+
+    function showError(fieldId, message) {
+      const field = document.getElementById(fieldId);
+      const errorDiv = document.getElementById(fieldId + '-error');
+      
+      field.classList.add('error');
+      errorDiv.textContent = message;
+      errorDiv.classList.add('show');
+      
+      // Scroll to error field
+      field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      field.focus();
+    }
+
+    function clearError(fieldId) {
+      const field = document.getElementById(fieldId);
+      const errorDiv = document.getElementById(fieldId + '-error');
+      
+      field.classList.remove('error');
+      errorDiv.classList.remove('show');
+      errorDiv.textContent = '';
+    }
+
+    // Clear errors on input
+    form.addEventListener('input', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+        clearError(e.target.id);
+      }
+    });
+
+    // Form submission
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Get form values
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const mobile = document.getElementById('mobile').value;
+      const college = document.getElementById('college').value;
+      const degree = document.getElementById('degree').value;
+      const branch = document.getElementById('branch').value;
+      const resumeLink = document.getElementById('resumeLink').value;
+      const whyJoin = document.getElementById('whyJoin').value;
+      
+      // Get role from dropdown if General Application, otherwise use hidden field
+      if (role === 'General Application') {
+        role = document.getElementById('roleSelect').value;
+        document.getElementById('role').value = role;
+      }
+
+      // Validate all fields
+      let hasError = false;
+
+      // Validate role if it's General Application
+      if (document.getElementById('role-dropdown-group').style.display === 'block') {
+        const roleError = validateRole(role);
+        if (roleError) {
+          showError('roleSelect', roleError);
+          hasError = true;
+        } else {
+          clearError('roleSelect');
+        }
+      }
+
+      const nameError = validateName(name);
+      if (nameError) {
+        showError('name', nameError);
+        hasError = true;
+      } else {
+        clearError('name');
+      }
+
+      const emailError = validateEmail(email);
+      if (emailError) {
+        showError('email', emailError);
+        hasError = true;
+      } else {
+        clearError('email');
+      }
+
+      const mobileError = validateMobile(mobile);
+      if (mobileError) {
+        showError('mobile', mobileError);
+        hasError = true;
+      } else {
+        clearError('mobile');
+      }
+
+      const collegeError = validateCollege(college);
+      if (collegeError) {
+        showError('college', collegeError);
+        hasError = true;
+      } else {
+        clearError('college');
+      }
+
+      const degreeError = validateDegree(degree);
+      if (degreeError) {
+        showError('degree', degreeError);
+        hasError = true;
+      } else {
+        clearError('degree');
+      }
+
+      const branchError = validateBranch(branch);
+      if (branchError) {
+        showError('branch', branchError);
+        hasError = true;
+      } else {
+        clearError('branch');
+      }
+
+      const resumeLinkError = validateResumeLink(resumeLink);
+      if (resumeLinkError) {
+        showError('resumeLink', resumeLinkError);
+        hasError = true;
+      } else {
+        clearError('resumeLink');
+      }
+
+      if (hasError) {
+        return;
+      }
+
+      // Disable form
+      form.classList.add('form-disabled');
+      const submitBtn = form.querySelector('.submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      // Prepare data for Google Forms
+      const formData = new FormData();
+      formData.append('entry.703756684', name);        // Name
+      formData.append('entry.857233631', email);        // Email
+      formData.append('entry.1614641659', mobile);     // Mobile No
+      formData.append('entry.1264161773', college);     // College
+      formData.append('entry.1934756017', degree);      // Degree
+      formData.append('entry.1865419196', branch);      // Branch
+      formData.append('entry.1306025729', resumeLink);  // Resume Drive Link
+      formData.append('entry.1625678013', role);        // Role
+      formData.append('entry.2018199210', whyJoin || ''); // Why you want to join with us
+
+      // Submit to Google Forms using fetch
+      fetch(GOOGLE_FORM_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: formData
+      })
+      .then(() => {
+        // Clear all form fields
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('mobile').value = '';
+        document.getElementById('college').value = '';
+        document.getElementById('degree').value = '';
+        document.getElementById('branch').value = '';
+        document.getElementById('resumeLink').value = '';
+        document.getElementById('whyJoin').value = '';
+        if (document.getElementById('role-dropdown-group').style.display === 'block') {
+          document.getElementById('roleSelect').value = '';
+        }
+
+        // Hide form and show success message
+        form.classList.add('hidden');
+        successRoleMessage.textContent = `You have successfully applied to ${role}`;
+        successMessage.classList.add('show');
+        
+        // Scroll to success message
+        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        // After 5 seconds, navigate to careers page
+        setTimeout(() => {
+          window.location.href = '/careers.html';
+        }, 5000);
+      })
+      .catch((error) => {
+        console.error('Error submitting form:', error);
+        // Even if there's an error, show success (since no-cors mode doesn't return response)
+        form.classList.add('hidden');
+        successRoleMessage.textContent = `You have successfully applied to ${role}`;
+        successMessage.classList.add('show');
+        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        setTimeout(() => {
+          window.location.href = '/careers.html';
+        }, 5000);
+      });
+    });
+  </script>
+</body>
+</html>
+
