@@ -43,7 +43,7 @@ const serviceItems = [
 const projectItems = [
   {
     title: 'Karthiwini Solutions',
-    description: 'IT solutions platform providing comprehensive technology services and innovative digital solutions.',
+    description: 'IT  platform providing comprehensive technology services and innovative digital solutions.',
     tags: ['IT Solutions', 'Technology', 'Digital Services'],
     link: 'https://karthiwini.in/',
   },
@@ -339,7 +339,7 @@ export default function Home() {
                 Digital Platforms for the Modern Enterprise
               </h1>
               <p className="hero-description">
-                Dhiora Solutions helps visionaries accelerate innovation with resilient
+                Dhiora Groups helps visionaries accelerate innovation with resilient
                 engineering, human-centered experiences, and measurable outcomes.
               </p>
               <div className="hero-actions">
@@ -384,7 +384,7 @@ export default function Home() {
         <section id="about" className="section" data-animate>
           <div className="container">
             <div className="section-text" style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto' }}>
-              <h2>About Dhiora Solutions</h2>
+              <h2>About Dhiora Groups</h2>
               <p className="section-intro" style={{ margin: '0 auto' }}>
                 We are a global team of architects, engineers, and strategists who
                 partner with organisations to deliver mission-ready software. Our
@@ -493,7 +493,7 @@ export default function Home() {
           <div>
             <div className="brand brand--footer">
               <span className="brand-text">
-                <strong>Dhiora</strong> Solutions
+                <strong>Dhiora</strong> Groups
               </span>
             </div>
             <p style={{ marginTop: '1rem' }}>Smart Solutions, Stronger Futures.</p>
@@ -539,7 +539,7 @@ export default function Home() {
         </div>
         <div className="container" style={{ marginTop: '2rem', paddingTop: '2rem', borderTop: '1px solid var(--color-card-border)', textAlign: 'center' }}>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.875rem' }}>
-            © {new Date().getFullYear()} Dhiora Solutions. All rights reserved.
+            © {new Date().getFullYear()} Dhiora Groups. All rights reserved.
           </p>
         </div>
       </footer>

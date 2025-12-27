@@ -499,7 +499,7 @@ export default function Apply() {
                   className={getInputClass('whyJoin')}
                   value={values.whyJoin}
                   onChange={handleChange}
-                  placeholder="Tell us why you're interested in joining Dhiora Solutions..."
+                  placeholder="Tell us why you're interested in joining Dhiora Groups..."
                   rows="4"
                 />
               </div>
@@ -518,7 +518,7 @@ export default function Apply() {
         {isFormHidden && successMessage && (
           <div className="form-status form-status--success is-visible" style={{ background: '#10b981', color: '#ffffff', padding: '2.5rem', borderRadius: '16px', textAlign: 'center', animation: 'fadeIn 0.5s ease-out' }}>
             <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem', color: '#ffffff' }}>
-              Thank you for applying to Dhiora Solutions
+              Thank you for applying to Dhiora Groups
             </h2>
             <p style={{ fontSize: '1.125rem', color: '#ffffff', opacity: 0.95 }}>
               {successMessage}
