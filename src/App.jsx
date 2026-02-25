@@ -4,6 +4,8 @@ import './App.css'
 import Home from './pages/Home'
 import Careers from './pages/Careers'
 import Apply from './pages/Apply'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import RefundPolicy from './pages/RefundPolicy'
 
 const navLinks = [
   { id: 'home', label: 'Home' },
@@ -235,6 +237,22 @@ function App() {
           element={
             <Layout>
               <Apply />
+            </Layout>
+          }
+        />
+        <Route
+          path="/privacy-policy"
+          element={
+            <Layout>
+              <PrivacyPolicy />
+            </Layout>
+          }
+        />
+        <Route
+          path="/refund-policy"
+          element={
+            <Layout>
+              <RefundPolicy />
             </Layout>
           }
         />

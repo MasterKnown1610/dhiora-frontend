@@ -536,6 +536,21 @@ export default function Home() {
               </li>
             </ul>
           </div>
+          <div>
+            <h3>Legal</h3>
+            <ul className="footer-links">
+              <li>
+                <button type="button" className="footer-link" onClick={() => navigate('/privacy-policy')}>
+                  Privacy Policy
+                </button>
+              </li>
+              <li>
+                <button type="button" className="footer-link" onClick={() => navigate('/refund-policy')}>
+                  Refund Policy
+                </button>
+              </li>
+            </ul>
+          </div>
         </div>
         <div className="container" style={{ marginTop: '2rem', paddingTop: '2rem', borderTop: '1px solid var(--color-card-border)', textAlign: 'center' }}>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.875rem' }}>
