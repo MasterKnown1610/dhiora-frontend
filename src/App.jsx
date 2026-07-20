@@ -1,45 +1,29 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BrowserRouter, Routes, Route, useNavigate, useLocation, Link } from 'react-router-dom'
 import './App.css'
+import BrandLogo from './components/BrandLogo'
+import GoogleIcon from './components/GoogleIcon'
+import SiteBackground from './components/SiteBackground'
 import Home from './pages/Home'
 import Careers from './pages/Careers'
 import Apply from './pages/Apply'
+import ServiceDetail from './pages/ServiceDetail'
 
 const navLinks = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'services', label: 'Services' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'careers', label: 'Careers' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'home', label: 'Home', icon: 'home' },
+  { id: 'about', label: 'About', icon: 'groups' },
+  { id: 'services', label: 'Services', icon: 'design_services' },
+  { id: 'projects', label: 'Projects', icon: 'folder_open' },
+  { id: 'careers', label: 'Careers', icon: 'work' },
+  { id: 'contact', label: 'Contact', icon: 'mail' },
 ]
 
 function SunIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="4" stroke="currentColor" fill="none" />
-      <line x1="12" y1="1.5" x2="12" y2="4.5" stroke="currentColor" />
-      <line x1="12" y1="19.5" x2="12" y2="22.5" stroke="currentColor" />
-      <line x1="1.5" y1="12" x2="4.5" y2="12" stroke="currentColor" />
-      <line x1="19.5" y1="12" x2="22.5" y2="12" stroke="currentColor" />
-      <line x1="4.22" y1="4.22" x2="6.34" y2="6.34" stroke="currentColor" />
-      <line x1="17.66" y1="17.66" x2="19.78" y2="19.78" stroke="currentColor" />
-      <line x1="4.22" y1="19.78" x2="6.34" y2="17.66" stroke="currentColor" />
-      <line x1="17.66" y1="6.34" x2="19.78" y2="4.22" stroke="currentColor" />
-    </svg>
-  )
+  return <GoogleIcon name="light_mode" size={20} />
 }
 
 function MoonIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M20.5 14.5a8.5 8.5 0 1 1-11-11 8.5 8.5 0 0 0 11 11z"
-        stroke="currentColor"
-        fill="none"
-      />
-    </svg>
-  )
+  return <GoogleIcon name="dark_mode" size={20} />
 }
 
 function Layout({ children }) {
@@ -48,6 +32,7 @@ function Layout({ children }) {
   const [theme, setTheme] = useState('light')
   const [isNavOpen, setIsNavOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
 
   useEffect(() => {
     const stored = window.localStorage.getItem('kit-theme')
@@ -69,7 +54,7 @@ function Layout({ children }) {
       setIsScrolled(window.scrollY > 20)
     }
     const handleResize = () => {
-      if (window.innerWidth > 960) {
+      if (window.innerWidth > 1024) {
         setIsNavOpen(false)
       }
     }
@@ -114,6 +99,13 @@ function Layout({ children }) {
     }
   }, [location.pathname]) // Re-run when route changes
 
+  useEffect(() => {
+    document.body.style.overflow = isNavOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [isNavOpen])
+
   const handleNavClick = (id) => {
     if (id === 'careers') {
       navigate('/careers')
@@ -152,59 +144,81 @@ function Layout({ children }) {
   )
 
   return (
-    <div className="app-shell">
-      <header className={`site-header ${isScrolled ? 'site-header--scrolled' : ''}`}>
-        <div className="container header-content">
-          <Link to="/" className="brand" style={{ textDecoration: 'none', cursor: 'pointer' }}>
-            <span className="brand-text">
-             <strong>Dhiora</strong>
-            </span>
+    <div
+      className="app-shell"
+      onMouseMove={(e) => setMousePosition({ x: e.clientX, y: e.clientY })}
+      onMouseLeave={() => setMousePosition({ x: 0, y: 0 })}
+    >
+      <SiteBackground mousePosition={mousePosition} />
+      <header className={`site-header ${isScrolled ? 'site-header--scrolled' : ''} ${isNavOpen ? 'site-header--menu-open' : ''}`}>
+        <div className="container navbar">
+          <Link to="/" className="navbar-brand" onClick={() => setIsNavOpen(false)}>
+            <BrandLogo />
           </Link>
-          <nav className={`site-nav ${isNavOpen ? 'site-nav--open' : ''}`}>
-            <ul>
+
+          <nav className="navbar-nav" aria-label="Main navigation">
+            <ul className="navbar-nav-list">
               {navLinks.map((link) => (
                 <li key={link.id}>
-                  <button
-                    type="button"
-                    className="nav-link"
-                    onClick={() => handleNavClick(link.id)}
-                  >
+                  <button type="button" className="navbar-link" onClick={() => handleNavClick(link.id)}>
                     {link.label}
                   </button>
                 </li>
               ))}
             </ul>
           </nav>
-          <div className="header-controls">
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => handleNavClick('contact')}
-              style={{ padding: '0.625rem 1.5rem', fontSize: '0.9375rem' }}
-            >
+
+          <div className="navbar-actions">
+            <button type="button" className="btn btn-primary navbar-cta" onClick={() => handleNavClick('contact')}>
               Get Started
             </button>
-            <button
-              type="button"
-              className="theme-toggle"
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
-            >
+            <button type="button" className="navbar-icon-btn theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
               {ThemeIcon}
             </button>
             <button
               type="button"
-              className={`hamburger ${isNavOpen ? 'is-active' : ''}`}
+              className={`navbar-icon-btn navbar-menu-btn ${isNavOpen ? 'is-open' : ''}`}
               onClick={() => setIsNavOpen((prev) => !prev)}
-              aria-label="Toggle navigation"
+              aria-label={isNavOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isNavOpen}
             >
-              <span />
-              <span />
-              <span />
+              <span /><span /><span />
             </button>
           </div>
         </div>
       </header>
+
+      <div className={`navbar-mobile ${isNavOpen ? 'navbar-mobile--open' : ''}`} aria-hidden={!isNavOpen}>
+        <button type="button" className="navbar-mobile-backdrop" aria-label="Close menu" onClick={() => setIsNavOpen(false)} tabIndex={isNavOpen ? 0 : -1} />
+        <aside className="navbar-mobile-panel">
+          <div className="navbar-mobile-head">
+            <BrandLogo />
+            <span className="navbar-mobile-title">Menu</span>
+          </div>
+          <nav className="navbar-mobile-nav" aria-label="Mobile navigation">
+            <ul>
+              {navLinks.map((link) => (
+                <li key={link.id}>
+                  <button type="button" className="navbar-mobile-link" onClick={() => handleNavClick(link.id)} tabIndex={isNavOpen ? 0 : -1}>
+                    <GoogleIcon name={link.icon} size={20} filled />
+                    {link.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="navbar-mobile-foot">
+            <button type="button" className="navbar-mobile-theme" onClick={toggleTheme} tabIndex={isNavOpen ? 0 : -1}>
+              {ThemeIcon}
+              <span>{theme === 'light' ? 'Dark mode' : 'Light mode'}</span>
+            </button>
+            <button type="button" className="btn btn-primary btn-glow navbar-mobile-cta" onClick={() => handleNavClick('contact')} tabIndex={isNavOpen ? 0 : -1}>
+              Get Started
+            </button>
+          </div>
+        </aside>
+      </div>
+
       {children}
     </div>
   )
@@ -235,6 +249,14 @@ function App() {
           element={
             <Layout>
               <Apply />
+            </Layout>
+          }
+        />
+        <Route
+          path="/services/:slug"
+          element={
+            <Layout>
+              <ServiceDetail />
             </Layout>
           }
         />

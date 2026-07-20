@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import SectionHeader from '../components/SectionHeader'
 import '../App.css'
 
 const jobRoles = [
@@ -64,14 +65,9 @@ export default function Careers() {
   const [expandedCard, setExpandedCard] = useState(null)
 
   useEffect(() => {
-    // Scroll to top when component mounts
     window.scrollTo(0, 0)
-    
-    // Ensure animations trigger after component mounts
     setTimeout(() => {
-      const elements = document.querySelectorAll('[data-animate]')
-      elements.forEach((el) => {
-        // If element is already in viewport, add animate-in class immediately
+      document.querySelectorAll('[data-animate]').forEach((el) => {
         const rect = el.getBoundingClientRect()
         if (rect.top < window.innerHeight && rect.bottom > 0) {
           el.classList.add('animate-in')
@@ -85,27 +81,35 @@ export default function Careers() {
   }
 
   const handleApplyNow = (jobTitle, e) => {
-    if (e) {
-      e.stopPropagation()
-    }
+    if (e) e.stopPropagation()
     navigate(`/apply?role=${encodeURIComponent(jobTitle)}`)
   }
 
   return (
-    <main style={{ minHeight: '100vh' }}>
-      <section className="section section-alt" data-animate style={{ paddingTop: '2rem' }}>
+    <main className="careers-page">
+      <section className="careers-hero" data-animate>
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-            <h2>Join Our Team</h2>
-            <p className="section-intro" style={{ margin: '0 auto 2rem' }}>
-              Build the future with us. We're looking for talented individuals who are passionate about technology and innovation.
-            </p>
-          </div>
+          <span className="section-kicker">Careers</span>
+          <h1>Join Our Team</h1>
+          <p>
+            Build the future with us. We're looking for talented individuals who are
+            passionate about technology and innovation.
+          </p>
+        </div>
+      </section>
+
+      <section className="section" data-animate>
+        <div className="container">
+          <SectionHeader
+            kicker="Open Roles"
+            title="Internship Opportunities"
+            subtitle="Click on a role to see full details and apply."
+          />
           <div className="card-grid">
             {jobRoles.map((job, index) => (
               <article
                 key={job.title}
-                className={`career-card ${expandedCard === index ? 'expanded' : ''}`}
+                className={`career-card glass-card ${expandedCard === index ? 'expanded' : ''}`}
                 onClick={() => handleCardClick(index)}
               >
                 <div className="career-card-header">
@@ -114,7 +118,7 @@ export default function Careers() {
                 </div>
                 <div className="career-title-header">
                   <h3>{job.title}</h3>
-                  <span className="career-status career-status-live">Live</span>
+                  <span className="career-status-live">Live</span>
                 </div>
                 <p>{job.description}</p>
                 <ul className="career-requirements">
@@ -124,7 +128,7 @@ export default function Careers() {
                 </ul>
                 <button
                   type="button"
-                  className="btn btn-primary"
+                  className="btn btn-primary btn-glow"
                   onClick={(e) => handleApplyNow(job.title, e)}
                 >
                   Apply Now
@@ -132,10 +136,12 @@ export default function Careers() {
               </article>
             ))}
           </div>
-          <div className="careers-cta" style={{ marginTop: '4rem', textAlign: 'center', padding: '3rem 2rem', background: 'var(--color-accent-soft)', borderRadius: '16px', border: '1px solid var(--color-card-border)' }}>
-            <h3 style={{ marginBottom: '1rem', fontSize: '1.5rem' }}>Don't see a role that fits?</h3>
-            <p style={{ color: 'var(--color-text-muted)', marginBottom: '1.5rem' }}>
-              We're always looking for talented individuals. Send us your resume and we'll keep you in mind for future opportunities.
+
+          <div className="careers-cta" style={{ marginTop: '4rem' }}>
+            <h3>Don't see a role that fits?</h3>
+            <p>
+              We're always looking for talented individuals. Send us your resume and we'll
+              keep you in mind for future opportunities.
             </p>
             <button
               type="button"
@@ -150,4 +156,3 @@ export default function Careers() {
     </main>
   )
 }
-
