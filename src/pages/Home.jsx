@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import BrandLogo from '../components/BrandLogo'
-import DhioraExperience from '../components/DhioraExperience'
-import TechMarquee from '../components/TechMarquee'
 import GoogleIcon from '../components/GoogleIcon'
 import { serviceItems } from '../data/services'
 const projectItems = [
@@ -215,11 +213,15 @@ export default function Home() {
               <div className="company-actions"><a className="company-button" href="#contact">Let’s build your idea <span aria-hidden="true">↗</span></a><a className="company-text-link" href="#projects">Explore our work <span aria-hidden="true">↘</span></a></div>
               <p className="company-hero-note">From your first “what if” to your next big launch.</p>
             </div>
-            <DhioraExperience />
+            <aside className="build-blueprint" aria-label="Our product development approach">
+              <div className="blueprint-top"><span>THE IDEA → PRODUCT PLAYBOOK</span><span>01—04</span></div>
+              <h2>A clearer path<br />from zero to one.</h2>
+              <div className="blueprint-steps">{['Discover the opportunity', 'Prototype the experience', 'Engineer the product', 'Launch and evolve'].map((s,i)=><div key={s}><span>0{i+1}</span><strong>{s}</strong><span aria-hidden="true">↗</span></div>)}</div>
+              <div className="blueprint-bottom"><span>THINK BIG. START FOCUSED.</span><span>Dhiora</span></div>
+            </aside>
           </div>
         </div>
       </section>
-      <div className="company-stack"><p className="company-stack-label">BUILT WITH TOOLS THAT MOVE IDEAS FORWARD</p><TechMarquee /></div>
       <div className="company-band"><div className="container"><span>ONE PARTNER. EVERY STAGE.</span><span>Product strategy</span><span>UI/UX & prototyping</span><span>Software engineering</span><span>Cloud & growth</span></div></div>
       <section id="about" className="company-section container company-about"><div><p className="company-eyebrow">01 / THE COMPANY</p><h2>Small-team focus.<br />Big-picture thinking.</h2></div><div><p className="company-intro">Software and product development for Hyderabad businesses with big ambitions. That’s Dhiora.</p><p>We work with founders, growing businesses, and teams in Hyderabad and beyond, turning complex challenges into useful digital products. Strategy, design, engineering, and launch support come together in one connected process.</p><div className="company-principles"><span>Clarity before code</span><span>Feedback throughout</span><span>Quality at every stage</span></div></div></section>
       <section id="services" className="company-section company-services"><div className="container"><div className="company-section-heading"><div><p className="company-eyebrow">02 / WHAT WE DO</p><h2>Everything your<br />next idea needs.</h2></div><p>Start with a prototype. Build a complete platform. Bring us the challenge, and we’ll define the right way forward.</p></div><div className="company-services-grid">{serviceItems.map((s,i)=><Link to={'/services/'+s.slug} className="company-service" key={s.slug}><div className="company-service-top"><span>{String(i+1).padStart(2,'0')}</span><GoogleIcon name={s.icon} size={24}/></div><h3>{s.title}</h3><p>{s.description}</p><span className="company-service-link">Explore service <span aria-hidden="true">↗</span></span></Link>)}</div></div></section>
