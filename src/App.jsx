@@ -3,7 +3,8 @@ import { BrowserRouter, Routes, Route, useNavigate, useLocation, Link } from 're
 import './App.css'
 import BrandLogo from './components/BrandLogo'
 import GoogleIcon from './components/GoogleIcon'
-import SiteBackground from './components/SiteBackground'
+import Seo from './components/Seo'
+import './company.css'
 import Home from './pages/Home'
 import Careers from './pages/Careers'
 import Apply from './pages/Apply'
@@ -32,7 +33,7 @@ function Layout({ children }) {
   const [theme, setTheme] = useState('light')
   const [isNavOpen, setIsNavOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+
 
   useEffect(() => {
     const stored = window.localStorage.getItem('kit-theme')
@@ -144,12 +145,9 @@ function Layout({ children }) {
   )
 
   return (
-    <div
-      className="app-shell"
-      onMouseMove={(e) => setMousePosition({ x: e.clientX, y: e.clientY })}
-      onMouseLeave={() => setMousePosition({ x: 0, y: 0 })}
-    >
-      <SiteBackground mousePosition={mousePosition} />
+    <div className="app-shell">
+      <Seo />
+      <a href="#main-content" className="skip-link">Skip to content</a>
       <header className={`site-header ${isScrolled ? 'site-header--scrolled' : ''} ${isNavOpen ? 'site-header--menu-open' : ''}`}>
         <div className="container navbar">
           <Link to="/" className="navbar-brand" onClick={() => setIsNavOpen(false)}>
@@ -160,9 +158,9 @@ function Layout({ children }) {
             <ul className="navbar-nav-list">
               {navLinks.map((link) => (
                 <li key={link.id}>
-                  <button type="button" className="navbar-link" onClick={() => handleNavClick(link.id)}>
+                  <Link className="navbar-link" to={link.id === 'careers' ? '/careers' : `/#${link.id}`}>
                     {link.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -170,7 +168,7 @@ function Layout({ children }) {
 
           <div className="navbar-actions">
             <button type="button" className="btn btn-primary navbar-cta" onClick={() => handleNavClick('contact')}>
-              Get Started
+              Start a project
             </button>
             <button type="button" className="navbar-icon-btn theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
               {ThemeIcon}
@@ -213,21 +211,21 @@ function Layout({ children }) {
               <span>{theme === 'light' ? 'Dark mode' : 'Light mode'}</span>
             </button>
             <button type="button" className="btn btn-primary btn-glow navbar-mobile-cta" onClick={() => handleNavClick('contact')} tabIndex={isNavOpen ? 0 : -1}>
-              Get Started
+              Start a project
             </button>
           </div>
         </aside>
       </div>
 
-      {children}
+      <div id="main-content" tabIndex={-1} style={{display: 'contents'}}>{children}</div>
     </div>
   )
 }
 
-function App() {
+export function SiteRoutes() {
   return (
-    <BrowserRouter>
       <Routes>
+        <Route path="*" element={<Layout><main className="company-section container"><h1>Page not found</h1><p>Let’s get you back to Dhiora.</p><Link to="/">Back to home</Link></main></Layout>} />
         <Route
           path="/"
           element={
@@ -261,8 +259,11 @@ function App() {
           }
         />
       </Routes>
-    </BrowserRouter>
   )
+}
+
+function App() {
+  return <BrowserRouter><SiteRoutes /></BrowserRouter>
 }
 
 export default App

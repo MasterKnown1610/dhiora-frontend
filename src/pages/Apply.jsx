@@ -38,7 +38,7 @@ export default function Apply() {
   const [errors, setErrors] = useState({})
   const [isFormHidden, setIsFormHidden] = useState(false)
   const [successMessage, setSuccessMessage] = useState('')
-  const [showRoleDropdown, setShowRoleDropdown] = useState(role === 'General Application')
+  const [showRoleDropdown] = useState(role === 'General Application')
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -90,7 +90,7 @@ export default function Apply() {
       if (!link.includes('drive.google.com') && !link.includes('docs.google.com')) {
         return 'Please enter a valid Google Drive link'
       }
-    } catch (e) {
+    } catch {
       return 'Please enter a valid URL'
     }
     return ''

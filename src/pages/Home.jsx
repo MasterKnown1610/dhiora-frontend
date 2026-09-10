@@ -1,13 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import BrandLogo from '../components/BrandLogo'
-import GoogleIcon from '../components/GoogleIcon'
-import Hero3D from '../components/Hero3D'
-import SectionHeader from '../components/SectionHeader'
+import DhioraExperience from '../components/DhioraExperience'
 import TechMarquee from '../components/TechMarquee'
+import GoogleIcon from '../components/GoogleIcon'
 import { serviceItems } from '../data/services'
-import '../App.css'
-
 const projectItems = [
   {
     title: 'Karthiwini Solutions',
@@ -39,20 +36,6 @@ const projectItems = [
   },
 ]
 
-const valueItems = [
-  { number: '01', title: 'Strategy First', desc: 'Every engagement begins with deep discovery and measurable goals.' },
-  { number: '02', title: 'Engineering Excellence', desc: 'Clean architecture, rigorous testing, and scalable code from day one.' },
-  { number: '03', title: 'Human-Centered Design', desc: 'Interfaces that feel intuitive, accessible, and delightful to use.' },
-  { number: '04', title: 'Continuous Delivery', desc: 'Agile sprints with transparent progress and rapid iteration cycles.' },
-]
-
-const processSteps = [
-  { step: '01', title: 'Discover', desc: 'Workshops & requirements mapping' },
-  { step: '02', title: 'Design', desc: 'Architecture & UX blueprints' },
-  { step: '03', title: 'Develop', desc: 'Agile build with weekly demos' },
-  { step: '04', title: 'Deploy', desc: 'Launch, monitor & optimize' },
-]
-
 const countryDialCodes = [
   { code: 'IN', dial: '+91' },
   { code: 'US', dial: '+1' },
@@ -78,20 +61,8 @@ const contactInitialState = {
 function ContactForm() {
   const [values, setValues] = useState(contactInitialState)
   const [errors, setErrors] = useState({})
+  const [selectedServices, setSelectedServices] = useState([])
   const [successState, setSuccessState] = useState('hidden')
-  const timeoutsRef = useRef([])
-
-  useEffect(() => {
-    return () => {
-      timeoutsRef.current.forEach((id) => window.clearTimeout(id))
-    }
-  }, [])
-
-  const setWithTimeout = (callback, timeout) => {
-    const id = window.setTimeout(callback, timeout)
-    timeoutsRef.current.push(id)
-  }
-
   const handleChange = (event) => {
     const { name, value } = event.target
     setValues((prev) => ({ ...prev, [name]: value }))
@@ -110,10 +81,9 @@ function ContactForm() {
     return newErrors
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    timeoutsRef.current.forEach((id) => window.clearTimeout(id))
-    timeoutsRef.current = []
+    if (successState === 'sending') return
 
     const validationErrors = validate()
     setErrors(validationErrors)
@@ -123,16 +93,21 @@ function ContactForm() {
       formData.append('entry.2068835301', values.name)
       formData.append('entry.1890183986', values.email)
       formData.append('entry.1728924946', `${values.countryCode} ${values.phone}`.trim())
-      formData.append('entry.1863781912', values.message)
+      formData.append('entry.1863781912', `Services: ${selectedServices.join(', ') || 'To be discussed'}\n\n${values.message}`)
 
-      fetch(
+      setSuccessState('sending')
+      try {
+      await fetch(
         'https://docs.google.com/forms/d/e/1FAIpQLSfS7cskCAKef2zoq46QtTghL0UBzKGQkKr9Wynx3Pa6A6xw3Q/formResponse',
         { method: 'POST', mode: 'no-cors', body: formData }
-      ).catch(() => {})
+      )
+      } catch {
+        setSuccessState('error')
+        return
+      }
 
       setSuccessState('visible')
-      setValues(contactInitialState)
-      setWithTimeout(() => setSuccessState('hidden'), 4000)
+      // Preserve the enquiry because an opaque Google Forms response cannot confirm receipt.
     }
   }
 
@@ -141,29 +116,30 @@ function ContactForm() {
 
   return (
     <form className="contact-form glass-card" onSubmit={handleSubmit} noValidate>
+      <fieldset className="company-service-picker"><legend>What can we help you build?</legend><div className="company-service-options">{['SaaS product', 'Prototype / MVP', 'AI chatbot', 'Web application', 'Mobile app', 'Digital marketing', 'Something else'].map(service => <button key={service} type="button" aria-pressed={selectedServices.includes(service)} onClick={() => setSelectedServices(previous => previous.includes(service) ? previous.filter(item => item !== service) : [...previous, service])}>{service}</button>)}</div></fieldset>
       <div className="form-row">
         <label htmlFor="name">
           Your Name <span className="required-star" aria-hidden="true">*</span>
         </label>
         <input
-          id="name" name="name" type="text"
-          className={getInputClass('name')}
+          id="name" name="name" type="text" autoComplete="name"
+          className={getInputClass('name')} required aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined}
           value={values.name} onChange={handleChange}
           placeholder="Enter your full name"
         />
-        {errors.name && <span className="form-error">{errors.name}</span>}
+        {errors.name && <span id="name-error" className="form-error">{errors.name}</span>}
       </div>
       <div className="form-row">
         <label htmlFor="email">
           Your Email <span className="required-star" aria-hidden="true">*</span>
         </label>
         <input
-          id="email" name="email" type="email"
-          className={getInputClass('email')}
+          id="email" name="email" type="email" autoComplete="email"
+          className={getInputClass('email')} required aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined}
           value={values.email} onChange={handleChange}
           placeholder="name@company.com"
         />
-        {errors.email && <span className="form-error">{errors.email}</span>}
+        {errors.email && <span id="email-error" className="form-error">{errors.email}</span>}
       </div>
       <div className="form-row">
         <label htmlFor="phone">
@@ -171,7 +147,7 @@ function ContactForm() {
         </label>
         <div className="phone-input-wrapper">
           <select
-            id="countryCode" name="countryCode"
+            id="countryCode" name="countryCode" aria-label="Country dialing code"
             className={errors.countryCode ? 'input-control input-control--error phone-select' : 'input-control phone-select'}
             value={values.countryCode}
             onChange={(event) => {
@@ -186,14 +162,14 @@ function ContactForm() {
             ))}
           </select>
           <input
-            id="phone" name="phone" type="tel"
-            className={getInputClass('phone')}
+            id="phone" name="phone" type="tel" autoComplete="tel-national"
+            className={getInputClass('phone')} required aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? 'phone-error' : undefined}
             value={values.phone} onChange={handleChange}
             placeholder="90000 00000"
           />
         </div>
         {errors.countryCode && <span className="form-error">{errors.countryCode}</span>}
-        {errors.phone && <span className="form-error">{errors.phone}</span>}
+        {errors.phone && <span id="phone-error" className="form-error">{errors.phone}</span>}
       </div>
       <div className="form-row">
         <label htmlFor="message">
@@ -201,344 +177,63 @@ function ContactForm() {
         </label>
         <textarea
           id="message" name="message" rows="4"
-          className={getInputClass('message')}
+          className={getInputClass('message')} required aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'message-error' : undefined}
           value={values.message} onChange={handleChange}
           placeholder="Tell us about your project or challenge"
         />
-        {errors.message && <span className="form-error">{errors.message}</span>}
+        {errors.message && <span id="message-error" className="form-error">{errors.message}</span>}
       </div>
-      <button type="submit" className="btn btn-primary btn-glow form-submit">
-        <span>Send Message</span>
+      <button type="submit" className="btn btn-primary form-submit" disabled={successState === 'sending'}>
+        <span>{successState === 'sending' ? 'Sending…' : 'Send project enquiry'}</span>
         <GoogleIcon name="arrow_forward" size={20} />
       </button>
       {successState !== 'hidden' && (
-        <div className={`form-status form-status--success ${successState === 'visible' ? 'is-visible' : ''}`}>
-          Submitted Successfully
+        <div role="status" className={`form-status form-status--success is-visible`}>
+          {successState === 'sending' ? 'Sending your enquiry…' : successState === 'error' ? 'Could not send. Please try again.' : 'Your enquiry has been forwarded for submission. Receipt is not confirmed here. Your details are kept below so you can retry.'}
         </div>
       )}
     </form>
   )
 }
 
+
+const steps = [
+  ['01', 'Find the right problem.', 'We align on your users, business goals, and the assumptions worth testing.'],
+  ['02', 'Make the idea tangible.', 'Interactive prototypes turn conversations into something you can put in front of users.'],
+  ['03', 'Build what matters.', 'We develop your MVP in focused increments, with reviews and clear priorities.'],
+  ['04', 'Launch. Learn. Improve.', 'Deployment, monitoring, and ongoing iteration help your product move forward.'],
+]
 export default function Home() {
-  const navigate = useNavigate()
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-
-  const handleNavClick = (id) => {
-    if (id === 'careers') {
-      navigate('/careers')
-      return
-    }
-    const section = document.getElementById(id)
-    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-
-  return (
-    <>
-      <main>
-        {/* Hero */}
-        <section
-          id="home"
-          className="hero-section"
-          data-animate
-          onMouseMove={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect()
-            setMousePosition({ x: e.clientX - rect.left, y: e.clientY - rect.top })
-          }}
-          onMouseLeave={() => setMousePosition({ x: 0, y: 0 })}
-        >
-          <div className="container hero-content">
-            <div className="hero-grid">
-              <div className="hero-copy">
-                <div className="hero-eyebrow">
-                  <GoogleIcon name="verified" size={18} filled className="hero-verified-icon" />
-                  <span>Trusted IT Transformation Partner</span>
-                </div>
-
-                <h1 className="hero-headline">
-                  Building{' '}
-                  <span className="hero-highlight">Intelligent</span>
-                  <br />
-                  Digital Platforms
-                  <span className="hero-subline">for the Modern Enterprise</span>
-                </h1>
-
-                <p className="hero-lead">
-                  Dhiora Groups helps visionaries accelerate innovation with resilient
-                  engineering, human-centered experiences, and measurable outcomes.
-                </p>
-
-                <div className="hero-actions">
-                  <button type="button" className="btn btn-primary btn-glow hero-cta-primary" onClick={() => handleNavClick('projects')}>
-                    <span>Explore Our Projects</span>
-                    <GoogleIcon name="arrow_forward" size={20} />
-                  </button>
-                  <button type="button" className="btn btn-ghost hero-cta-secondary" onClick={() => handleNavClick('contact')}>
-                    Book a Discovery Call
-                  </button>
-                </div>
-
-                <ul className="hero-features">
-                  <li>
-                    <GoogleIcon name="auto_awesome" size={18} filled />
-                    AI-Ready Solutions
-                  </li>
-                  <li>
-                    <GoogleIcon name="cloud" size={18} filled />
-                    Cloud Native
-                  </li>
-                  <li>
-                    <GoogleIcon name="shield" size={18} filled />
-                    Enterprise Security
-                  </li>
-                </ul>
-              </div>
-
-              <Hero3D mousePosition={mousePosition} />
+  return <>
+    <main className="company-page">
+      <section id="home" className="company-hero">
+        <div className="container">
+          <div className="company-eyebrow">SOFTWARE & PRODUCT DEVELOPMENT / HYDERABAD</div>
+          <div className="company-hero-grid">
+            <div><h1>Big ideas.<br />Real software.<br /><em>Built to move you.</em></h1>
+              <p className="company-lead">Your idea deserves more than a presentation. We turn ambitious concepts into interactive prototypes, SaaS platforms, AI-powered experiences, and software built for the real world.</p>
+              <div className="company-actions"><a className="company-button" href="#contact">Let’s build your idea <span aria-hidden="true">↗</span></a><a className="company-text-link" href="#projects">Explore our work <span aria-hidden="true">↘</span></a></div>
+              <p className="company-hero-note">From your first “what if” to your next big launch.</p>
             </div>
-
-            {/* <div className="hero-metrics">
-              <div className="hero-metrics-inner glass-card">
-                <div className="hero-metric-card">
-                  <GoogleIcon name="history" size={22} filled className="hero-metric-icon" />
-                  <div className="hero-metric-text">
-                    <div className="hero-metric-value">1+</div>
-                    <div className="hero-metric-label">Years Experience</div>
-                  </div>
-                </div>
-                <div className="hero-metric-card">
-                  <GoogleIcon name="rocket_launch" size={22} filled className="hero-metric-icon" />
-                  <div className="hero-metric-text">
-                    <div className="hero-metric-value">10+</div>
-                    <div className="hero-metric-label">Projects Delivered</div>
-                  </div>
-                </div>
-                <div className="hero-metric-card">
-                  <GoogleIcon name="groups" size={22} filled className="hero-metric-icon" />
-                  <div className="hero-metric-text">
-                    <div className="hero-metric-value">15+</div>
-                    <div className="hero-metric-label">Happy Clients</div>
-                  </div>
-                </div>
-              </div>
-            </div> */}
-          </div>
-        </section>
-
-        <TechMarquee />
-
-        {/* About */}
-        <section id="about" className="section" data-animate>
-          <div className="container">
-            <SectionHeader
-              kicker="Who We Are"
-              title="About Dhiora Groups"
-              subtitle="We are a global team of architects, engineers, and strategists who partner with organisations to deliver mission-ready software."
-            />
-            <div className="about-grid">
-              <div className="about-content glass-card">
-                <p className="about-lead">
-                  Our approach blends design thinking, modular architecture, and rigorous
-                  delivery practices to de-risk transformation initiatives and move with velocity.
-                </p>
-                <div className="about-pillars">
-                  {valueItems.map((item) => (
-                    <div key={item.number} className="about-pillar">
-                      <span className="about-pillar-number">{item.number}</span>
-                      <div>
-                        <h4>{item.title}</h4>
-                        <p>{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="about-visual-3d">
-                <div className="about-3d-card">
-                  <div className="about-3d-card-inner">
-                    <div className="about-3d-stat">
-                      <span className="about-3d-stat-value">99%</span>
-                      <span className="about-3d-stat-label">Client Satisfaction</span>
-                    </div>
-                    <div className="about-3d-divider" />
-                    <div className="about-3d-stat">
-                      <span className="about-3d-stat-value">24/7</span>
-                      <span className="about-3d-stat-label">Support Available</span>
-                    </div>
-                    <div className="about-3d-divider" />
-                    <div className="about-3d-stat">
-                      <span className="about-3d-stat-value">100%</span>
-                      <span className="about-3d-stat-label">On-Time Delivery</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Process */}
-        <section className="section section-alt process-section" data-animate>
-          <div className="container">
-            <SectionHeader
-              kicker="How We Work"
-              title="Our Proven Process"
-              subtitle="A structured approach that transforms ideas into production-ready solutions."
-            />
-            <div className="process-grid">
-              {processSteps.map((item, index) => (
-                <div key={item.step} className="process-step glass-card">
-                  <div className="process-step-number">{item.step}</div>
-                  <h3>{item.title}</h3>
-                  <p>{item.desc}</p>
-                  {index < processSteps.length - 1 && <div className="process-connector" aria-hidden="true" />}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Services */}
-        <section id="services" className="section services-section" data-animate>
-          <div className="container">
-            <SectionHeader
-              kicker="What We Do"
-              title="Explore Our Services"
-              subtitle="We align expertise across strategy, engineering, cloud, and security to unlock sustainable growth."
-            />
-            <div className="services-grid">
-              {serviceItems.map((service) => (
-                <article key={service.slug} className={`service-card glass-card service-card--${service.gradient}`}>
-                  <span className="service-icon" aria-hidden="true">
-                    <GoogleIcon name={service.icon} size={26} filled />
-                  </span>
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                  <Link to={`/services/${service.slug}`} className="service-learn-more">
-                    <span>Learn More</span>
-                    <GoogleIcon name="arrow_forward" size={18} />
-                  </Link>
-                  <div className="service-card-shine" aria-hidden="true" />
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Projects */}
-        <section id="projects" className="section section-alt" data-animate>
-          <div className="container">
-            <SectionHeader
-              kicker="Our Work"
-              title="Featured Projects"
-              subtitle="Partnering with industry leaders to convert ambitious roadmaps into resilient, scalable platforms."
-            />
-            <div className="card-grid projects-grid">
-              {projectItems.map((project) => (
-                <article
-                  key={project.title}
-                  className={`project-card glass-card ${project.link ? 'project-card-clickable' : ''}`}
-                  onClick={() => project.link && window.open(project.link, '_blank', 'noopener,noreferrer')}
-                  style={project.link ? { cursor: 'pointer' } : {}}
-                >
-                  <div className="project-header">
-                    <h3>{project.title}</h3>
-                    <span className={`project-status ${project.live ? 'project-status-live' : 'project-status-ud'}`}>
-                      {project.live ? 'Live' : 'UD'}
-                    </span>
-                  </div>
-                  <p>{project.description}</p>
-                  <ul className="project-tags">
-                    {project.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                  {project.link && (
-                    <span className="project-link-hint">
-                      Visit Project →
-                    </span>
-                  )}
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Contact */}
-        <section id="contact" className="section contact-section" data-animate>
-          <div className="container contact-layout">
-            <div className="contact-info">
-              <SectionHeader
-                kicker="Contact Us"
-                title="Let's Design Your Next Advantage"
-                subtitle="Share your vision and we'll orchestrate the delivery roadmap—from strategy to launch and beyond."
-                align="left"
-              />
-              <ul className="contact-highlights">
-                <li>
-                  <div className="contact-highlight-icon">
-                    <GoogleIcon name="lightbulb" size={22} filled />
-                  </div>
-                  <div>
-                    <strong>Discovery Workshops</strong>
-                    <span>Insight-driven sessions to baseline requirements.</span>
-                  </div>
-                </li>
-                <li>
-                  <div className="contact-highlight-icon">
-                    <GoogleIcon name="architecture" size={22} filled />
-                  </div>
-                  <div>
-                    <strong>Solution Blueprints</strong>
-                    <span>Architecture, timeline, and investment clarity.</span>
-                  </div>
-                </li>
-                <li>
-                  <div className="contact-highlight-icon">
-                    <GoogleIcon name="groups" size={22} filled />
-                  </div>
-                  <div>
-                    <strong>Dedicated Squads</strong>
-                    <span>Cross-functional teams aligned to outcomes.</span>
-                  </div>
-                </li>
-              </ul>
-            </div>
-            <ContactForm />
-          </div>
-        </section>
-      </main>
-
-      <footer className="footer">
-        <div className="footer-glow" aria-hidden="true" />
-        <div className="container footer-grid">
-          <div className="footer-brand">
-            <div className="brand brand--footer">
-              <BrandLogo footer />
-            </div>
-            <p className="footer-tagline">Smart Solutions, Stronger Futures.</p>
-            <p className="footer-url">www.dhiora.com</p>
-          </div>
-          <div>
-            <h3>Quick Links</h3>
-            <ul className="footer-links">
-              <li><button type="button" className="footer-link" onClick={() => handleNavClick('about')}>About Us</button></li>
-              <li><button type="button" className="footer-link" onClick={() => handleNavClick('services')}>Services</button></li>
-              <li><button type="button" className="footer-link" onClick={() => handleNavClick('projects')}>Projects</button></li>
-              <li><button type="button" className="footer-link" onClick={() => navigate('/careers')}>Careers</button></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Contact</h3>
-            <ul className="footer-links">
-              <li><button type="button" className="footer-link" onClick={() => handleNavClick('contact')}>Get in Touch</button></li>
-            </ul>
+            <DhioraExperience />
           </div>
         </div>
-        <div className="container footer-meta">
-          <p>© {new Date().getFullYear()} Dhiora. All rights reserved.</p>
-        </div>
-      </footer>
-    </>
-  )
+      </section>
+      <div className="company-stack"><p className="company-stack-label">BUILT WITH TOOLS THAT MOVE IDEAS FORWARD</p><TechMarquee /></div>
+      <div className="company-band"><div className="container"><span>ONE PARTNER. EVERY STAGE.</span><span>Product strategy</span><span>UI/UX & prototyping</span><span>Software engineering</span><span>Cloud & growth</span></div></div>
+      <section id="about" className="company-section container company-about"><div><p className="company-eyebrow">01 / THE COMPANY</p><h2>Small-team focus.<br />Big-picture thinking.</h2></div><div><p className="company-intro">Software and product development for Hyderabad businesses with big ambitions. That’s Dhiora.</p><p>We work with founders, growing businesses, and teams in Hyderabad and beyond, turning complex challenges into useful digital products. Strategy, design, engineering, and launch support come together in one connected process.</p><div className="company-principles"><span>Clarity before code</span><span>Feedback throughout</span><span>Quality at every stage</span></div></div></section>
+      <section id="services" className="company-section company-services"><div className="container"><div className="company-section-heading"><div><p className="company-eyebrow">02 / WHAT WE DO</p><h2>Everything your<br />next idea needs.</h2></div><p>Start with a prototype. Build a complete platform. Bring us the challenge, and we’ll define the right way forward.</p></div><div className="company-services-grid">{serviceItems.map((s,i)=><Link to={'/services/'+s.slug} className="company-service" key={s.slug}><div className="company-service-top"><span>{String(i+1).padStart(2,'0')}</span><GoogleIcon name={s.icon} size={24}/></div><h3>{s.title}</h3><p>{s.description}</p><span className="company-service-link">Explore service <span aria-hidden="true">↗</span></span></Link>)}</div></div></section>
+      <section id="projects" className="company-section container"><div className="company-section-heading"><div><p className="company-eyebrow">03 / OUR PRODUCT ECOSYSTEM</p><h2>Ideas in action.</h2></div><p>Explore the platforms and digital experiences in the Dhiora ecosystem.</p></div><div className="company-projects">{projectItems.map((p,i)=><a href={p.link} target="_blank" rel="noopener noreferrer" className={'company-project project-tone-'+i} key={p.title}><div className="company-project-index"><span>PRODUCT / 0{i+1}</span><span aria-hidden="true">↗</span></div><h3>{p.title}</h3><p>{p.description}</p><div className="company-tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div><span className="company-project-visit">Visit website <span className="sr-only">(opens in a new tab)</span></span></a>)}</div></section>
+      <section className="company-section company-process"><div className="container"><p className="company-eyebrow">04 / HOW WE WORK</p><h2>Less uncertainty.<br />More forward motion.</h2><div className="company-process-grid">{steps.map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
+      <section className="company-section container company-faq"><p className="company-eyebrow">YOUR QUESTIONS, ANSWERED</p><h2>A good start is a clear one.</h2>{[
+        ['Do you work with businesses in Hyderabad?', 'Yes. We help Hyderabad businesses with product development, websites, SaaS platforms, AI chatbots, and digital marketing. Share your requirements to discuss how we can work together.'],
+        ['Can you take an idea all the way to launch?', 'Yes. We can help with discovery, prototyping, UI/UX design, software development, testing, cloud deployment, and ongoing improvement. We agree the scope and responsibilities with you before work begins.'],
+        ['Do you build SaaS platforms and AI chatbots?', 'Yes. We develop SaaS products, web and mobile applications, APIs, and AI chatbot integrations. We choose the approach around your users, data, budget, and operational needs.'],
+        ['Can you help us get more leads?', 'We support SEO, landing pages, digital marketing, and conversion improvements. We work with you to define your audience and measure enquiries and campaign performance.'],
+        ['How much will my project cost, and how long will it take?', 'Cost and timing depend on the scope, integrations, and complexity. Share your goals through the enquiry form so we can discuss priorities and a realistic delivery plan.'],
+      ].map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</section>
+      <section id="contact" className="company-section container company-contact"><div><p className="company-eyebrow">05 / START A CONVERSATION</p><h2>What are you<br />ready to build?</h2><p className="company-intro">Your next SaaS product. An AI chatbot that helps your customers. A digital presence that brings your business new opportunities.</p><p>Tell us where you are and where you want to go. We’ll help you understand the scope, priorities, and next steps.</p><a className="company-text-link" href="#services">Find the right service ↗</a><div className="company-location">JNTUH, Hyderabad · <a href="https://www.google.com/maps/search/?api=1&query=JNTUH%20Hyderabad" target="_blank" rel="noopener noreferrer">Explore the area<span className="sr-only"> (opens in a new tab)</span></a></div></div><ContactForm /></section>
+    </main>
+    <footer className="company-footer"><div className="container company-footer-top"><div><BrandLogo footer/><p>Ambitious ideas. Thoughtfully built.</p><p>JNTUH, Hyderabad</p></div><div><Link to="/#about">Company</Link><Link to="/#services">Services</Link><Link to="/careers">Careers</Link><a href="#contact">Get in touch</a></div></div><div className="container company-footer-bottom"><span>© {new Date().getFullYear()} Dhiora. All rights reserved.</span><span>Software development. Prototyping. Possibility.</span></div></footer>
+  </>
 }

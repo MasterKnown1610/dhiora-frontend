@@ -1,5 +1,29 @@
 export const serviceItems = [
   {
+    slug: 'saas-development', title: 'SaaS Product Development',
+    description: 'Turn your business model into a subscription platform built around your customers.',
+    icon: 'dashboard', gradient: 'from-indigo',
+    overview: 'We help founders and businesses design and build SaaS products, from an initial MVP to a platform that can evolve with customer demand. Scope, architecture, and releases are planned around your business needs.',
+    highlights: [{ icon: 'groups', title: 'Customer Workspaces', desc: 'Tenant-aware architecture and roles suited to your product.' }, { icon: 'payments', title: 'Subscriptions', desc: 'Billing integrations and account workflows.' }, { icon: 'monitoring', title: 'Product Operations', desc: 'Monitoring and analytics to guide ongoing improvements.' }],
+    capabilities: ['SaaS discovery and MVP development', 'Multi-tenant architecture', 'Authentication and permissions', 'Subscription billing integrations', 'Admin and customer dashboards', 'API integrations and launch support'],
+    technologies: ['React', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'AWS'],
+    deliverables: ['Product scope and roadmap', 'UI/UX design', 'SaaS application', 'Deployment and testing plan', 'Documentation and handover'],
+  },
+  {
+    slug: 'prototyping-mvp', title: 'Prototyping & MVP Development',
+    description: 'Validate your idea with an interactive prototype, then build a focused first release.',
+    icon: 'design_services', gradient: 'from-indigo',
+    overview: 'Turn an early concept into a product you can test with real users. We help you define the essential experience, explore design directions, and build an MVP around the features that matter most.',
+    highlights: [
+      { icon: 'search', title: 'Product Discovery', desc: 'Define your audience, user journeys, and core assumptions.' },
+      { icon: 'touch_app', title: 'Interactive Prototypes', desc: 'Explore the experience and collect feedback before a full build.' },
+      { icon: 'code', title: 'Focused MVPs', desc: 'Build the essential features with a practical path to future releases.' },
+    ],
+    capabilities: ['Product discovery and scope definition', 'User journeys and wireframes', 'Interactive UI/UX prototypes', 'Proof-of-concept engineering', 'MVP development and integrations', 'User feedback and iteration'],
+    technologies: ['Figma', 'React', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL'],
+    deliverables: ['Prioritized product scope', 'Interactive prototype and design files', 'MVP implementation when included in scope', 'Testing and launch plan', 'Technical handover and next-step roadmap'],
+  },
+  {
     slug: 'mobile-application',
     title: 'Mobile Application',
     description: 'Native and cross-platform apps crafted for performance, usability, and scale.',
@@ -31,7 +55,7 @@ export const serviceItems = [
   },
   {
     slug: 'web-application',
-    title: 'Web Application',
+    title: 'Website & Web App Development',
     description: 'Responsive web experiences engineered for reliability, accessibility, and speed.',
     icon: 'language',
     gradient: 'from-violet',
@@ -121,7 +145,7 @@ export const serviceItems = [
   },
   {
     slug: 'ai-chat-bots',
-    title: 'AI Chat-Bots',
+    title: 'AI Chatbots & Automation',
     description: 'Intelligent conversational agents delivering instant support and lead capture.',
     icon: 'smart_toy',
     gradient: 'from-violet',
