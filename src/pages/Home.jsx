@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
+import { processPaths } from '../data/editorial'
 import BrandLogo from '../components/BrandLogo'
 import GoogleIcon from '../components/GoogleIcon'
 import { serviceItems } from '../data/services'
@@ -57,9 +58,10 @@ const contactInitialState = {
 
 
 function ContactForm() {
+  const [searchParams] = useSearchParams()
   const [values, setValues] = useState(contactInitialState)
   const [errors, setErrors] = useState({})
-  const [selectedServices, setSelectedServices] = useState([])
+  const [selectedServices, setSelectedServices] = useState(() => searchParams.get('interest') === 'dhiora-ai' ? ['Dhiora AI early access'] : [])
   const [successState, setSuccessState] = useState('hidden')
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -114,7 +116,7 @@ function ContactForm() {
 
   return (
     <form className="contact-form glass-card" onSubmit={handleSubmit} noValidate>
-      <fieldset className="company-service-picker"><legend>What can we help you build?</legend><div className="company-service-options">{['SaaS product', 'Prototype / MVP', 'AI chatbot', 'Web application', 'Mobile app', 'Digital marketing', 'Something else'].map(service => <button key={service} type="button" aria-pressed={selectedServices.includes(service)} onClick={() => setSelectedServices(previous => previous.includes(service) ? previous.filter(item => item !== service) : [...previous, service])}>{service}</button>)}</div></fieldset>
+      <fieldset className="company-service-picker"><legend>What can we help you build?</legend><div className="company-service-options">{['Dhiora AI early access', 'SaaS product', 'Prototype / MVP', 'AI chatbot', 'Web application', 'Mobile app', 'Digital marketing', 'Something else'].map(service => <button key={service} type="button" aria-pressed={selectedServices.includes(service)} onClick={() => setSelectedServices(previous => previous.includes(service) ? previous.filter(item => item !== service) : [...previous, service])}>{service}</button>)}</div></fieldset>
       <div className="form-row">
         <label htmlFor="name">
           Your Name <span className="required-star" aria-hidden="true">*</span>
@@ -216,17 +218,19 @@ export default function Home() {
             <aside className="build-blueprint" aria-label="Our product development approach">
               <div className="blueprint-top"><span>THE IDEA → PRODUCT PLAYBOOK</span><span>01—04</span></div>
               <h2>A clearer path<br />from zero to one.</h2>
-              <div className="blueprint-steps">{['Discover the opportunity', 'Prototype the experience', 'Engineer the product', 'Launch and evolve'].map((s,i)=><div key={s}><span>0{i+1}</span><strong>{s}</strong><span aria-hidden="true">↗</span></div>)}</div>
+              <div className="blueprint-steps">{['Discover the opportunity', 'Prototype the experience', 'Engineer the product', 'Launch and evolve'].map((s,i)=><Link to={processPaths[i]} key={s}><span>0{i+1}</span><strong>{s}</strong><span aria-hidden="true">↗</span></Link>)}</div>
               <div className="blueprint-bottom"><span>THINK BIG. START FOCUSED.</span><span>Dhiora</span></div>
             </aside>
           </div>
         </div>
       </section>
+      <section className="company-ai-feature"><div className="container"><div><p className="ai-launch-badge">INTRODUCING DHIORA AI · COMING SOON</p><h2>Your idea has a next chapter.<br/>Let’s help you write it.</h2><p>Research agents. Product documentation. An MVP development agent. And a human team to help you shape the outcome. Meet our vision for a more connected journey from idea to prototype.</p><Link to="/dhiora-ai" className="company-button">Discover Dhiora AI ↗</Link></div><img src="/images/ai-collaboration.jpg" alt="Concept illustration of collaborating agents and a human reviewing a prototype" width="1672" height="941" loading="lazy"/></div></section>
       <div className="company-band"><div className="container"><span>ONE PARTNER. EVERY STAGE.</span><span>Product strategy</span><span>UI/UX & prototyping</span><span>Software engineering</span><span>Cloud & growth</span></div></div>
-      <section id="about" className="company-section container company-about"><div><p className="company-eyebrow">01 / THE COMPANY</p><h2>Small-team focus.<br />Big-picture thinking.</h2></div><div><p className="company-intro">Software and product development for Hyderabad businesses with big ambitions. That’s Dhiora.</p><p>We work with founders, growing businesses, and teams in Hyderabad and beyond, turning complex challenges into useful digital products. Strategy, design, engineering, and launch support come together in one connected process.</p><div className="company-principles"><span>Clarity before code</span><span>Feedback throughout</span><span>Quality at every stage</span></div></div></section>
+      <section id="about" className="company-section container company-about"><div><p className="company-eyebrow">01 / THE COMPANY</p><h2>Small-team focus.<br />Big-picture thinking.</h2></div><div><p className="company-intro">Software and product development for Hyderabad businesses with big ambitions. That’s Dhiora.</p><p>We work with founders, growing businesses, and teams in Hyderabad and beyond, turning complex challenges into useful digital products. Strategy, design, engineering, and launch support come together in one connected process.</p><div className="company-principles"><span>Clarity before code</span><span>Feedback throughout</span><span>Quality at every stage</span></div><Link className="company-text-link" to="/why-dhiora">Why build with Dhiora? ↗</Link></div></section>
+      <section className="company-section container editorial-home-feature"><img src="/images/product-discovery.jpg" alt="Concept illustration of hands collaborating on wireframes and product planning" width="1672" height="941" loading="lazy"/><div><p className="company-eyebrow">TURN UNCERTAINTY INTO A NEXT STEP</p><h2>Great products begin<br/>with better questions.</h2><p>Who is this for? What problem matters most? What should the first version do? We help you answer the questions that connect a promising idea to a useful product.</p><Link to="/how-we-work" className="company-text-link">Explore how we work ↗</Link></div></section>
       <section id="services" className="company-section company-services"><div className="container"><div className="company-section-heading"><div><p className="company-eyebrow">02 / WHAT WE DO</p><h2>Everything your<br />next idea needs.</h2></div><p>Start with a prototype. Build a complete platform. Bring us the challenge, and we’ll define the right way forward.</p></div><div className="company-services-grid">{serviceItems.map((s,i)=><Link to={'/services/'+s.slug} className="company-service" key={s.slug}><div className="company-service-top"><span>{String(i+1).padStart(2,'0')}</span><GoogleIcon name={s.icon} size={24}/></div><h3>{s.title}</h3><p>{s.description}</p><span className="company-service-link">Explore service <span aria-hidden="true">↗</span></span></Link>)}</div></div></section>
       <section id="projects" className="company-section container"><div className="company-section-heading"><div><p className="company-eyebrow">03 / OUR PRODUCT ECOSYSTEM</p><h2>Ideas in action.</h2></div><p>Explore the platforms and digital experiences in the Dhiora ecosystem.</p></div><div className="company-projects">{projectItems.map((p,i)=><a href={p.link} target="_blank" rel="noopener noreferrer" className={'company-project project-tone-'+i} key={p.title}><div className="company-project-index"><span>PRODUCT / 0{i+1}</span><span aria-hidden="true">↗</span></div><h3>{p.title}</h3><p>{p.description}</p><div className="company-tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div><span className="company-project-visit">Visit website <span className="sr-only">(opens in a new tab)</span></span></a>)}</div></section>
-      <section className="company-section company-process"><div className="container"><p className="company-eyebrow">04 / HOW WE WORK</p><h2>Less uncertainty.<br />More forward motion.</h2><div className="company-process-grid">{steps.map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
+      <section className="company-section company-process"><div className="container"><p className="company-eyebrow">04 / HOW WE WORK</p><h2>Less uncertainty.<br />More forward motion.</h2><div className="company-process-grid">{steps.map(([n,t,d],i)=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p><Link to={processPaths[i]}>Explore this stage ↗</Link></article>)}</div></div></section>
       <section className="company-section container company-faq"><p className="company-eyebrow">YOUR QUESTIONS, ANSWERED</p><h2>A good start is a clear one.</h2>{[
         ['Do you work with businesses in Hyderabad?', 'Yes. We help Hyderabad businesses with product development, websites, SaaS platforms, AI chatbots, and digital marketing. Share your requirements to discuss how we can work together.'],
         ['Can you take an idea all the way to launch?', 'Yes. We can help with discovery, prototyping, UI/UX design, software development, testing, cloud deployment, and ongoing improvement. We agree the scope and responsibilities with you before work begins.'],
@@ -236,6 +240,6 @@ export default function Home() {
       ].map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</section>
       <section id="contact" className="company-section container company-contact"><div><p className="company-eyebrow">05 / START A CONVERSATION</p><h2>What are you<br />ready to build?</h2><p className="company-intro">Your next SaaS product. An AI chatbot that helps your customers. A digital presence that brings your business new opportunities.</p><p>Tell us where you are and where you want to go. We’ll help you understand the scope, priorities, and next steps.</p><a className="company-text-link" href="#services">Find the right service ↗</a><div className="company-location">JNTUH, Hyderabad · <a href="https://www.google.com/maps/search/?api=1&query=JNTUH%20Hyderabad" target="_blank" rel="noopener noreferrer">Explore the area<span className="sr-only"> (opens in a new tab)</span></a></div></div><ContactForm /></section>
     </main>
-    <footer className="company-footer"><div className="container company-footer-top"><div><BrandLogo footer/><p>Ambitious ideas. Thoughtfully built.</p><p>JNTUH, Hyderabad</p></div><div><Link to="/#about">Company</Link><Link to="/#services">Services</Link><Link to="/careers">Careers</Link><a href="#contact">Get in touch</a></div></div><div className="container company-footer-bottom"><span>© {new Date().getFullYear()} Dhiora. All rights reserved.</span><span>Software development. Prototyping. Possibility.</span></div></footer>
+    <footer className="company-footer"><div className="container company-footer-top"><div><BrandLogo footer/><p>Ambitious ideas. Thoughtfully built.</p><p>JNTUH, Hyderabad</p></div><div><Link to="/why-dhiora">Why Dhiora</Link><Link to="/how-we-work">How we work</Link><Link to="/dhiora-ai">Dhiora AI</Link><Link to="/#services">Services</Link><Link to="/careers">Careers</Link><a href="#contact">Get in touch</a></div></div><div className="container company-footer-bottom"><span>© {new Date().getFullYear()} Dhiora. All rights reserved.</span><span>Software development. Prototyping. Possibility.</span></div></footer>
   </>
 }

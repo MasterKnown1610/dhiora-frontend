@@ -24,5 +24,6 @@ try {
     await mkdir(directory, { recursive: true })
     await writeFile(directory + '/index.html', html)
   }
+  await writeFile('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + pages.map(page => '<url><loc>https://www.dhiora.com' + page.path + '</loc></url>').join('') + '</urlset>')
   console.log('Prerendered ' + pages.length + ' pages with readable HTML and route metadata.')
 } finally { await server.close() }

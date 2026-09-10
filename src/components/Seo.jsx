@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { editorialPages, aiMetadata } from '../data/editorial'
 import { getServiceBySlug } from '../data/services'
 
 const description = 'Software and product development for Hyderabad businesses. Dhiora builds SaaS, websites, mobile apps, AI chatbots, and MVPs, with digital marketing support.'
@@ -8,8 +9,9 @@ export default function Seo() {
   useEffect(() => {
     const service = pathname.startsWith('/services/') ? getServiceBySlug(pathname.split('/')[2]) : null
     const titles = { '/': 'Software & Product Development Company in Hyderabad | Dhiora', '/careers': 'Careers at Dhiora | Build Meaningful Software', '/apply': 'Apply to Dhiora | Careers' }
-    const title = service ? `${service.title} in Hyderabad | Dhiora` : titles[pathname] || 'Page Not Found | Dhiora'
-    const desc = service?.description || (pathname === '/careers' ? 'Explore career opportunities at Dhiora and help build software, digital products, and AI experiences.' : pathname === '/apply' ? 'Apply for an opportunity with the Dhiora team.' : description)
+    const editorial = pathname === aiMetadata.path ? aiMetadata : editorialPages.find(page => page.path === pathname)
+    const title = editorial ? editorial.seoTitle || editorial.title : service ? `${service.title} in Hyderabad | Dhiora` : titles[pathname] || 'Page Not Found | Dhiora'
+    const desc = editorial?.description || service?.description || (pathname === '/careers' ? 'Explore career opportunities at Dhiora and help build software, digital products, and AI experiences.' : pathname === '/apply' ? 'Apply for an opportunity with the Dhiora team.' : description)
     document.title = title
     const meta = (key, value, property = false) => {
       const attr = property ? 'property' : 'name'
@@ -21,7 +23,7 @@ export default function Seo() {
     meta('og:title', title, true); meta('og:description', desc, true)
     meta('og:url', `https://www.dhiora.com${pathname}`, true)
     meta('twitter:title', title); meta('twitter:description', desc)
-    meta('robots', pathname === '/apply' || (!titles[pathname] && !service) ? 'noindex, follow' : 'index, follow')
+    meta('robots', pathname === '/apply' || (!titles[pathname] && !service && !editorial) ? 'noindex, follow' : 'index, follow')
     let canonical = document.head.querySelector('link[rel="canonical"]')
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical) }
     canonical.href = `https://www.dhiora.com${pathname}`

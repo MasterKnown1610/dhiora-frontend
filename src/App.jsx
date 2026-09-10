@@ -6,13 +6,16 @@ import GoogleIcon from './components/GoogleIcon'
 import Seo from './components/Seo'
 import './company.css'
 import Home from './pages/Home'
+import EditorialPage, { DhioraAiPage } from './pages/EditorialPage'
+import { editorialPages } from './data/editorial'
 import Careers from './pages/Careers'
 import Apply from './pages/Apply'
 import ServiceDetail from './pages/ServiceDetail'
 
 const navLinks = [
   { id: 'home', label: 'Home', icon: 'home' },
-  { id: 'about', label: 'About', icon: 'groups' },
+  { id: 'how-we-work', label: 'How we work', icon: 'account_tree', path: '/how-we-work' },
+  { id: 'dhiora-ai', label: 'Dhiora AI', icon: 'auto_awesome', path: '/dhiora-ai' },
   { id: 'services', label: 'Services', icon: 'design_services' },
   { id: 'projects', label: 'Projects', icon: 'folder_open' },
   { id: 'careers', label: 'Careers', icon: 'work' },
@@ -108,6 +111,8 @@ function Layout({ children }) {
   }, [isNavOpen])
 
   const handleNavClick = (id) => {
+    const target = navLinks.find(link => link.id === id)?.path
+    if (target) { navigate(target); setIsNavOpen(false); return }
     if (id === 'careers') {
       navigate('/careers')
       setIsNavOpen(false)
@@ -158,7 +163,7 @@ function Layout({ children }) {
             <ul className="navbar-nav-list">
               {navLinks.map((link) => (
                 <li key={link.id}>
-                  <Link className="navbar-link" to={link.id === 'careers' ? '/careers' : `/#${link.id}`}>
+                  <Link className="navbar-link" to={link.path || (link.id === 'careers' ? '/careers' : `/#${link.id}`)}>
                     {link.label}
                   </Link>
                 </li>
@@ -225,6 +230,8 @@ function Layout({ children }) {
 export function SiteRoutes() {
   return (
       <Routes>
+        {editorialPages.map(page => <Route key={page.path} path={page.path} element={<Layout><EditorialPage /></Layout>} />)}
+        <Route path="/dhiora-ai" element={<Layout><DhioraAiPage /></Layout>} />
         <Route path="*" element={<Layout><main className="company-section container"><h1>Page not found</h1><p>Let’s get you back to Dhiora.</p><Link to="/">Back to home</Link></main></Layout>} />
         <Route
           path="/"
